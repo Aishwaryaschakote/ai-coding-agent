@@ -158,11 +158,8 @@ exports.search = (req, res) => {
     if (tags) {
         const tagsArray = tags.split(',').map(tag => tag.trim()).filter(tag => tag.length > 0);
         if (tagsArray.length > 0) {
-            // If $or conditions exist, we need to combine them with $and
-            // For simplicity, we assume if tags are provided, they must be present
-            // alongside any title/content search. If only tags, it's a direct tag search.
+            // If $or conditions exist (title/content search), combine them with $and for tags
             if (conditions.$or) {
-                // If both $or (title/content) and tags are present, combine with $and
                 conditions.$and = [ { $or: conditions.$or }, { tags: { $in: tagsArray } } ];
                 delete conditions.$or; // Remove the original $or to avoid conflict
             } else {
